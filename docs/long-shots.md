@@ -1,6 +1,6 @@
 # Eight long shots for unfamiliar games
 
-[Experiment plan](../README.md) · Proposed only · No performance claims
+[Current handoff and Kaggle jobs](../README.md) · Research paused. E08 and a partial E15 implementation have been tried. No leaderboard gain established.
 
 **Start with E08.** Can we make the player reveal itself by giving its movement a distinctive rhythm? The first test needs only ordinary controls and a few seconds of video. If it works, E09 can use the player track to discover what objects do. E10 is the independent bet for games where nothing moves until we click.
 
