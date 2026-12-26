@@ -10,3 +10,7 @@
 - [Fingerprint holdout](https://www.kaggle.com/code/adi4r86/gga-fingerprint-holdout), queued with new steering patterns. Follow-up to E08, not a distinct idea. Results pending.
 
 Next distinct idea: E11 failure anticipation. Compare warning detection before death with time-shifted failure labels, using Kaggle recordings. No experiment implemented yet.
+
+## Predictive coach · new experiment
+
+[Version 1 on Kaggle](https://www.kaggle.com/code/adi4r86/gga-predictive-coach) uses the existing 125B-parameter Qwen MoE baseline. Hypothesis: explicit predictions and later visual checks can improve rule discovery without slowing the fast actor. The only intentional change adds instructions to the background coach to predict an observable outcome, check it on the next observation, and prioritize immediate action in danger. The unchanged baseline scored 0.384. Kaggle run launched; no outcome or submission yet. Compare paired runs if quota permits and inspect coach traces for prediction accuracy, latency and false beliefs. The public leaderboard is noisy and the final private games differ.
