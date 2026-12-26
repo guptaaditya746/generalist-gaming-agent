@@ -2,6 +2,8 @@
 
 Research notebook · 26 December 2026 · All experiments proposed, none run
 
+**[Eight long shots for unfamiliar games](docs/long-shots.md)** — E08–E15 explore how to identify the player, infer game rules and reuse failed attempts. Start with E08 after collecting the baseline.
+
 **First bet — learn the controls while playing.** A brief can tell us which key moves left. It cannot tell us how far the character will coast after release. Test whether a few short probes teach the agent enough to compensate for that delay. Then test whether a fast controller can use what it learned while a slower planner chooses goals.
 
 ## What counts as a win
