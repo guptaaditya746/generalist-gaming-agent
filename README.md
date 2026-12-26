@@ -1,6 +1,39 @@
 # Generalist Gaming Agent
 
-Research notebook · 26 December 2026 · All experiments proposed, none run
+## Resume here · 26 December 2026
+
+**Pause experiments.** Leave existing Kaggle jobs alone. The only authorized first entry is the unchanged [public baseline by Ertuğrul Özer](https://www.kaggle.com/code/ozertuu/gga-agent-0-429). Its title is an upstream claim, not our score.
+
+At 01:05 UTC Kaggle showed no submissions. The [private baseline v1](https://www.kaggle.com/code/adi4r86/gga-public-baseline-copy/versions/1) was queued on an RTX Pro 6000 with internet disabled. All 21 code cells matched the upstream source. A one-shot user service named `gga-baseline-once` checks Kaggle from the originating computer for up to 20 hours. It requests submission only after v1 completes and only with zero lifetime entries and quota available. It can stop if the computer or user session shuts down. It does no inference.
+
+### Next session
+
+1. Check [My submissions](https://www.kaggle.com/competitions/generalist-gaming-agent/submissions) first. If an entry exists, report its status or public score and rank. Never duplicate a pending entry. The [public leaderboard](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard) does not determine the final private ranking.
+2. If empty, check the baseline version, submission limits and the watcher. If the watcher is active, let it handle submission. If the notebook failed, inspect Kaggle logs before attempting recovery. Only use the last command below if the watcher has stopped, v1 completed, there is still no entry and the daily slot is available.
+
+```sh
+kaggle competitions submissions generalist-gaming-agent
+kaggle kernels status adi4r86/gga-public-baseline-copy/1
+kaggle competitions submission-limits generalist-gaming-agent
+systemctl --user is-active gga-baseline-once
+kaggle competitions submit generalist-gaming-agent -k adi4r86/gga-public-baseline-copy -v 1 -f submission.parquet -m 'Unchanged public baseline by ozertuu'
+```
+
+### Existing research jobs
+
+Use the linked private Kaggle notebooks for source, logs and outputs. No experimental version is scheduled to submit.
+
+| Notebook | What to inspect |
+| --- | --- |
+| [E04/E15 transition memory](https://www.kaggle.com/code/adi4r86/gga-transition-experiments) | Experimental Qwen fork. Check the GGA_CHECK line for accepted actions and map activity. |
+| [Maze audit](https://www.kaggle.com/code/adi4r86/gga-recurrence-audit) | Completed. MAZE_RESULT compares five visual thresholds on the same trajectory. Stationary positions are only a proxy for stalls. |
+| [E08 movement fingerprint](https://www.kaggle.com/code/adi4r86/gga-movement-fingerprint) | Completed. Read E08_RESULT in true timing, shuffled timing, single tap order. The ship label is a color proxy. |
+| [E08b dense tracking](https://www.kaggle.com/code/adi4r86/gga-dense-fingerprint) | Follow-up already launched. Last two columns add reverse tracking using intermediate frames and a shuffled control. |
+| [Runner check](https://www.kaggle.com/code/adi4r86/gga-runner-preflight) | Passed. Practice runs do not report official scores. |
+
+## Research backlog · paused
+
+The plan below predates the runs above. The two official starter comparison and the full paired evaluation remain open.
 
 **[Eight long shots for unfamiliar games](docs/long-shots.md)** — E08–E15 explore how to identify the player, infer game rules and reuse failed attempts. Start with E08 after collecting the baseline.
 
