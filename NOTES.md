@@ -395,7 +395,7 @@ flowchart LR
 - *"So you have no score?"* Correct. Explain what you measured instead and why that comes first.
 - *"Which result surprised you?"* That the first version was no better than one key press, and that the stall test could not have failed.
 
-**Before you show this repo to anyone:** the rules forbid sharing competition code privately outside your team until the competition ends (1 March 2027). Publishing it for all participants on Kaggle is allowed.
+**Sharing:** this repo is public since 28 December 2026. The rules forbid sharing competition code privately outside your team until the competition ends (1 March 2027). Publishing it for all participants on Kaggle is allowed.
 
 ## 8. Functions to explain line by line
 
