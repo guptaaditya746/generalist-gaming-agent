@@ -39,7 +39,7 @@ def test_every_decimal_number_is_known():
              str(REFERENCE["public_score"]),
              f"{max(DEMO['example']['scores']):.2f}", f"{sorted(DEMO['example']['scores'])[-2]:.2f}",
              "0.93", "0.071", "0.78",                                  # seed 0, see test_seed_0
-             "0.02", "0.5", "0.05", "0.55",                            # stall threshold, its false alarms, p limit, time in the chart
+             "0.02", "0.5", "0.05", "0.55", "0.85",                      # stall threshold, its false alarms, p limit, time in the chart, coasting in the notebooks
              f"{sign_test(9, 0):.3f}", f"{sign_test(8, 0):.3f}",
              str(FIRST["first_window_error_px"][3])}
     for text in (README, NOTES, RESULTS):

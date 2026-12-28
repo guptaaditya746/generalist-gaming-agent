@@ -202,7 +202,7 @@ My only submission is the public notebook "GGA Agent 0.429" by ozertuu, **unchan
 - **No effect on the score is shown.** Pressing a rhythm also costs time and may be dangerous in a game.
 - **Only sideways movement.** Games with a mouse, jumps or turn-based moves need something else.
 - **Windows without a label were left out** (5 of 25, then 6 of 22 twice). These may be the hard ones.
-- **The new code never saw a real game.** It finds bright dots on a dark screen. The notebooks followed corner points with OpenCV.
+- **The new code never saw a real game.** It finds bright dots on a dark screen. The notebooks followed corner points with OpenCV, with one fixed coasting value (0.85) and no search for the delay.
 - **The made-up game is friendly:** identical round dots, a simple background, and physics that my prediction can describe.
 
 ## 6. Interview questions
@@ -233,7 +233,7 @@ I press left and right in a known order. I compute how fast an object would move
 **4. Why a balanced pattern?**
 <details><summary>Model answer</summary>
 
-With equally many left and right presses, the character ends up roughly where it started, so testing disturbs the game less. And a steady drift does not look like the pattern. If I pressed only right, every object that flies to the right would match.
+With equally many left and right presses, the character ends up roughly where it started, so testing disturbs the game less. And a steady drift does not look like the pattern. If I pressed only right, any object that speeds up to the right would match.
 
 </details>
 
@@ -318,6 +318,13 @@ First, the other practice games, with labels made by a person. Second, change on
 <details><summary>Model answer</summary>
 
 Small cases with known answers: a dot that obeys perfectly must get a correlation of 1, and the test must control false alarms when nobody obeys. Another test compares the numbers in the README and these notes with the saved files. CI runs lint, tests and the demo on Python 3.10 and 3.12.
+
+</details>
+
+**17. What does the test cost in a real game, and when would it not work?**
+<details><summary>Model answer</summary>
+
+It costs eight key presses, a little less than two seconds, and the game does not wait. In a dangerous moment that can lose a life. So I would do it once at the start and again only when the agent loses track of itself. It only works if left and right move something. For a mouse, a jump or a turn-based game I would need other test actions, and I have not built them.
 
 </details>
 

@@ -91,6 +91,7 @@ flowchart LR
 <sub>200 random worlds per row. All numbers with intervals: [demo.json](results/demo/demo.json).</sub>
 
 - **"Sure" is worth something.** In the normal world the agent was right in 108 of the 111 cases where it was sure.
+- **But not everywhere.** With weak keys it was right in only 6 of 17 sure cases, with a late reaction in 0 of 14.
 - **It rarely invents a player.** With no player on the screen it says "sure" in 6% of the worlds. About 5% is what the rule allows.
 - **A copycat fools it.** Then it is sure in 128 worlds and right in only 69 of them. A dot that repeats our moves has the same rhythm, so this test cannot separate the two.
 
