@@ -1,4 +1,7 @@
-# Generalist Gaming Agent
+# Research plan and handoff notes (26 December 2026)
+
+> **Archive.** This was the first README. The text is unchanged apart from this note and one link. The jobs described here have finished. For results read the
+> [README](../README.md); for corrections read [NOTES.md](../NOTES.md#corrections-to-my-earlier-notes).
 
 ## Resume here · 26 December 2026
 
@@ -35,7 +38,7 @@ Use the linked private Kaggle notebooks for source, logs and outputs. No experim
 
 The plan below predates the runs above. The two official starter comparison and the full paired evaluation remain open.
 
-**[Eight long shots for unfamiliar games](docs/long-shots.md)** — E08–E15 explore how to identify the player, infer game rules and reuse failed attempts. Start with E08 after collecting the baseline.
+**[Eight long shots for unfamiliar games](long-shots.md)** — E08–E15 explore how to identify the player, infer game rules and reuse failed attempts. Start with E08 after collecting the baseline.
 
 **First bet — learn the controls while playing.** A brief can tell us which key moves left. It cannot tell us how far the character will coast after release. Test whether a few short probes teach the agent enough to compensate for that delay. Then test whether a fast controller can use what it learned while a slower planner chooses goals.
 

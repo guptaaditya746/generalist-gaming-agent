@@ -1,6 +1,6 @@
 # Eight long shots for unfamiliar games
 
-[Current handoff and Kaggle jobs](../README.md) · Research paused. E08 and a partial E15 implementation have been tried. No leaderboard gain established.
+[Handoff and Kaggle jobs](research-plan.md) · Research paused. E08 and a partial E15 implementation have been tried. No leaderboard gain established.
 
 **Start with E08.** Can we make the player reveal itself by giving its movement a distinctive rhythm? The first test needs only ordinary controls and a few seconds of video. If it works, E09 can use the player track to discover what objects do. E10 is the independent bet for games where nothing moves until we click.
 
@@ -74,5 +74,5 @@ A locked door might need a key, a switch or a nearby enemy cleared. The agent sh
 
 1. Use E00's Kaggle recordings to count eligible situations first. Report zero opportunities as **untested**. Do not invent a favorable game or use external data to fill a gap.
 2. Run the cheapest diagnostic above before changing the live policy. Split clips chronologically and keep the final segment unseen until predictions are fixed. During play use only the brief, permitted observations and prior actions. Keep labels and evaluator scores outside the agent.
-3. Compare one intervention at a time with the same base agent. Report activation frequency, time overhead and scores on all four games, including games where the idea stayed dormant. Follow the [paired evaluation plan](../README.md#how-to-decide).
+3. Compare one intervention at a time with the same base agent. Report activation frequency, time overhead and scores on all four games, including games where the idea stayed dormant. Follow the [paired evaluation plan](research-plan.md#how-to-decide).
 4. If E08 and E09 both work, cross them in four runs per matched block — neither, tracking only, contact learning only, both. An improvement only in the combined arm would suggest that player identification was limiting what the agent could learn from contact.

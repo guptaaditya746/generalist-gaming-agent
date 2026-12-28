@@ -1,4 +1,7 @@
-# Experiment results · 26 December 2026
+# Experiment log · 26 December 2026
+
+> **Archive.** The raw log, unchanged below this note. Entries marked "queued" or "pending" have finished since. The checked numbers are in [results/](../results/README.md), and
+> several statements here were corrected in [NOTES.md](../NOTES.md#corrections-to-my-earlier-notes). "Baseline" always means another author's unchanged public notebook.
 
 [Public agent guide](https://www.kaggle.com/code/asteriospanoras/gga-best-public-agents-explained-in-pictures) describes multiple public agent variants. The guide reports substantial variation across repeated public submissions. Practice-specific solvers affect the public leaderboard, while the private games require the general agent. It highlights fast actor and background coach, correct action attribution, crop, and completing timed programs. Its comparisons do not establish which approaches currently occupy the competition's top five leaderboard positions.
 
