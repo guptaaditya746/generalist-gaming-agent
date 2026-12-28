@@ -1,6 +1,6 @@
 # The Kaggle notebooks: whose code is it?
 
-The experiments ran in private Kaggle notebooks. This table separates my part from the work of others. It comes from comparing the notebooks line by line.
+The experiments ran in private Kaggle notebooks. This table separates my part from the work of others. It comes from comparing the saved notebooks with each other. That the baseline equals the public original (all 21 code cells) was checked on 26 December and is taken from my notes.
 **No third-party code is in this repo.** `src/` was written new for this repo.
 
 | Notebook | Code by others | My part | Finished? |
