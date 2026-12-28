@@ -1,0 +1,47 @@
+{
+ "0.024": {
+  "stuck": 123,
+  "moved": 26,
+  "stuck_hints": 3,
+  "moved_hints": 0,
+  "views": 8,
+  "edges": 50,
+  "hints": 3
+ },
+ "0.008": {
+  "stuck": 123,
+  "moved": 26,
+  "stuck_hints": 3,
+  "moved_hints": 0,
+  "views": 13,
+  "edges": 50,
+  "hints": 3
+ },
+ "0.004": {
+  "stuck": 123,
+  "moved": 26,
+  "stuck_hints": 3,
+  "moved_hints": 0,
+  "views": 15,
+  "edges": 50,
+  "hints": 3
+ },
+ "0.002": {
+  "stuck": 123,
+  "moved": 26,
+  "stuck_hints": 3,
+  "moved_hints": 0,
+  "views": 17,
+  "edges": 50,
+  "hints": 3
+ },
+ "0.001": {
+  "stuck": 123,
+  "moved": 26,
+  "stuck_hints": 3,
+  "moved_hints": 0,
+  "views": 24,
+  "edges": 50,
+  "hints": 3
+ }
+}

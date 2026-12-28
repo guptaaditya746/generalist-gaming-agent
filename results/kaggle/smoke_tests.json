@@ -1,0 +1,25 @@
+{
+ "gga-transition-experiments": {
+  "model_ready_after_s": 553,
+  "actions_accepted": 43,
+  "actions_sent": 43,
+  "coach_calls": 3,
+  "coach_seconds": 29.9,
+  "hints": 1
+ },
+ "gga-evidence-ledger": {
+  "model_ready_after_s": 357,
+  "actions_accepted": 41,
+  "actions_sent": 42,
+  "coach_calls": 3,
+  "coach_seconds": 29.9,
+  "proposals": 3
+ },
+ "gga-predictive-coach": {
+  "model_ready_after_s": 426,
+  "actions_accepted": null,
+  "actions_sent": null,
+  "coach_calls": 0,
+  "coach_seconds": 0.0
+ }
+}

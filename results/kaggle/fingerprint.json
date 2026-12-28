@@ -1,0 +1,220 @@
+{
+ "what": "distance between the guess and a colour-based label of the ship, one practice game",
+ "radius_px": 70,
+ "runs": {
+  "E08": {
+   "notebook": "gga-movement-fingerprint",
+   "windows": 25,
+   "labelled": 20,
+   "first_window_error_px": [
+    908.2,
+    871.3,
+    871.3
+   ],
+   "patterns_used": 3,
+   "methods": {
+    "sparse, our keys": {
+     "hits": 5,
+     "median_error_px": 266.0,
+     "hits_by_radius": {
+      "40": 4,
+      "70": 5,
+      "100": 5,
+      "150": 6,
+      "200": 6
+     }
+    },
+    "sparse, shuffled keys": {
+     "hits": 1,
+     "median_error_px": 489.6,
+     "hits_by_radius": {
+      "40": 0,
+      "70": 1,
+      "100": 1,
+      "150": 1,
+      "200": 3
+     }
+    },
+    "sparse, first press only": {
+     "hits": 4,
+     "median_error_px": 351.1,
+     "hits_by_radius": {
+      "40": 2,
+      "70": 4,
+      "100": 4,
+      "150": 4,
+      "200": 5
+     }
+    }
+   }
+  },
+  "E08b": {
+   "notebook": "gga-dense-fingerprint",
+   "windows": 22,
+   "labelled": 16,
+   "first_window_error_px": [
+    908.2,
+    871.3,
+    871.3,
+    27.7,
+    55.4
+   ],
+   "patterns_used": 3,
+   "methods": {
+    "sparse, our keys": {
+     "hits": 4,
+     "median_error_px": 335.3,
+     "hits_by_radius": {
+      "40": 3,
+      "70": 4,
+      "100": 4,
+      "150": 4,
+      "200": 5
+     }
+    },
+    "sparse, shuffled keys": {
+     "hits": 1,
+     "median_error_px": 592.8,
+     "hits_by_radius": {
+      "40": 0,
+      "70": 1,
+      "100": 1,
+      "150": 2,
+      "200": 4
+     }
+    },
+    "sparse, first press only": {
+     "hits": 5,
+     "median_error_px": 292.2,
+     "hits_by_radius": {
+      "40": 4,
+      "70": 5,
+      "100": 5,
+      "150": 5,
+      "200": 5
+     }
+    },
+    "dense, our keys": {
+     "hits": 11,
+     "median_error_px": 28.2,
+     "hits_by_radius": {
+      "40": 11,
+      "70": 11,
+      "100": 12,
+      "150": 12,
+      "200": 12
+     }
+    },
+    "dense, shuffled keys": {
+     "hits": 2,
+     "median_error_px": 364.6,
+     "hits_by_radius": {
+      "40": 0,
+      "70": 2,
+      "100": 2,
+      "150": 3,
+      "200": 4
+     }
+    }
+   },
+   "dense_against": {
+    "sparse, our keys": {
+     "only_dense_hit": 7,
+     "only_other_hit": 0
+    },
+    "sparse, first press only": {
+     "only_dense_hit": 6,
+     "only_other_hit": 0
+    },
+    "dense, shuffled keys": {
+     "only_dense_hit": 9,
+     "only_other_hit": 0
+    }
+   }
+  },
+  "repeat": {
+   "notebook": "gga-fingerprint-holdout",
+   "windows": 22,
+   "labelled": 16,
+   "first_window_error_px": [
+    908.2,
+    315.1,
+    871.3,
+    27.7,
+    469.6
+   ],
+   "patterns_used": 3,
+   "methods": {
+    "sparse, our keys": {
+     "hits": 3,
+     "median_error_px": 287.4,
+     "hits_by_radius": {
+      "40": 2,
+      "70": 3,
+      "100": 3,
+      "150": 4,
+      "200": 4
+     }
+    },
+    "sparse, shuffled keys": {
+     "hits": 1,
+     "median_error_px": 510.1,
+     "hits_by_radius": {
+      "40": 1,
+      "70": 1,
+      "100": 1,
+      "150": 2,
+      "200": 2
+     }
+    },
+    "sparse, first press only": {
+     "hits": 3,
+     "median_error_px": 305.1,
+     "hits_by_radius": {
+      "40": 2,
+      "70": 3,
+      "100": 3,
+      "150": 3,
+      "200": 3
+     }
+    },
+    "dense, our keys": {
+     "hits": 10,
+     "median_error_px": 27.8,
+     "hits_by_radius": {
+      "40": 10,
+      "70": 10,
+      "100": 10,
+      "150": 11,
+      "200": 11
+     }
+    },
+    "dense, shuffled keys": {
+     "hits": 2,
+     "median_error_px": 635.6,
+     "hits_by_radius": {
+      "40": 2,
+      "70": 2,
+      "100": 2,
+      "150": 3,
+      "200": 3
+     }
+    }
+   },
+   "dense_against": {
+    "sparse, our keys": {
+     "only_dense_hit": 7,
+     "only_other_hit": 0
+    },
+    "sparse, first press only": {
+     "only_dense_hit": 7,
+     "only_other_hit": 0
+    },
+    "dense, shuffled keys": {
+     "only_dense_hit": 8,
+     "only_other_hit": 0
+    }
+   }
+  }
+ }
+}

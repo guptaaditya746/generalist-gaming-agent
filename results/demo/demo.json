@@ -1,0 +1,775 @@
+{
+ "warning": "made-up game; says nothing about a real game",
+ "worlds_per_kind": 200,
+ "example": {
+  "seed": 1,
+  "world": "normal",
+  "keys": [
+   -1,
+   1,
+   -1,
+   1,
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "track": 9,
+  "scores": [
+   -0.24,
+   0.13,
+   0.41,
+   -0.22,
+   0.66,
+   0.23,
+   0.46,
+   0.32,
+   0.91
+  ],
+  "p_value": 0.029,
+  "right": true
+ },
+ "worlds": {
+  "normal": {
+   "our keys": {
+    "hits": 177,
+    "of": 200,
+    "share": 0.885,
+    "low": 0.833,
+    "high": 0.922
+   },
+   "shuffled keys": {
+    "hits": 21,
+    "of": 200,
+    "share": 0.105,
+    "low": 0.07,
+    "high": 0.155
+   },
+   "first press only": {
+    "hits": 98,
+    "of": 200,
+    "share": 0.49,
+    "low": 0.422,
+    "high": 0.559
+   },
+   "every 4th picture": {
+    "hits": 171,
+    "of": 200,
+    "share": 0.855,
+    "low": 0.8,
+    "high": 0.897
+   },
+   "player tracked all the time": {
+    "hits": 180,
+    "of": 200,
+    "share": 0.9,
+    "low": 0.851,
+    "high": 0.934
+   },
+   "sure": {
+    "hits": 111,
+    "of": 200,
+    "share": 0.555,
+    "low": 0.486,
+    "high": 0.622
+   },
+   "sure and right": {
+    "hits": 108,
+    "of": 200,
+    "share": 0.54,
+    "low": 0.471,
+    "high": 0.608
+   }
+  },
+  "camera follows": {
+   "our keys": {
+    "hits": 195,
+    "of": 200,
+    "share": 0.975,
+    "low": 0.943,
+    "high": 0.989
+   },
+   "shuffled keys": {
+    "hits": 40,
+    "of": 200,
+    "share": 0.2,
+    "low": 0.15,
+    "high": 0.261
+   },
+   "first press only": {
+    "hits": 119,
+    "of": 200,
+    "share": 0.595,
+    "low": 0.526,
+    "high": 0.661
+   },
+   "every 4th picture": {
+    "hits": 186,
+    "of": 200,
+    "share": 0.93,
+    "low": 0.886,
+    "high": 0.958
+   },
+   "player tracked all the time": {
+    "hits": 199,
+    "of": 200,
+    "share": 0.995,
+    "low": 0.972,
+    "high": 0.999
+   },
+   "sure": {
+    "hits": 115,
+    "of": 200,
+    "share": 0.575,
+    "low": 0.506,
+    "high": 0.641
+   },
+   "sure and right": {
+    "hits": 115,
+    "of": 200,
+    "share": 0.575,
+    "low": 0.506,
+    "high": 0.641
+   }
+  },
+  "crowded": {
+   "our keys": {
+    "hits": 127,
+    "of": 200,
+    "share": 0.635,
+    "low": 0.566,
+    "high": 0.699
+   },
+   "shuffled keys": {
+    "hits": 11,
+    "of": 200,
+    "share": 0.055,
+    "low": 0.031,
+    "high": 0.096
+   },
+   "first press only": {
+    "hits": 29,
+    "of": 200,
+    "share": 0.145,
+    "low": 0.103,
+    "high": 0.2
+   },
+   "every 4th picture": {
+    "hits": 127,
+    "of": 200,
+    "share": 0.635,
+    "low": 0.566,
+    "high": 0.699
+   },
+   "player tracked all the time": {
+    "hits": 136,
+    "of": 200,
+    "share": 0.68,
+    "low": 0.612,
+    "high": 0.741
+   },
+   "sure": {
+    "hits": 95,
+    "of": 200,
+    "share": 0.475,
+    "low": 0.407,
+    "high": 0.544
+   },
+   "sure and right": {
+    "hits": 89,
+    "of": 200,
+    "share": 0.445,
+    "low": 0.378,
+    "high": 0.514
+   }
+  },
+  "copycat": {
+   "our keys": {
+    "hits": 111,
+    "of": 200,
+    "share": 0.555,
+    "low": 0.486,
+    "high": 0.622
+   },
+   "shuffled keys": {
+    "hits": 21,
+    "of": 200,
+    "share": 0.105,
+    "low": 0.07,
+    "high": 0.155
+   },
+   "first press only": {
+    "hits": 103,
+    "of": 200,
+    "share": 0.515,
+    "low": 0.446,
+    "high": 0.583
+   },
+   "every 4th picture": {
+    "hits": 114,
+    "of": 200,
+    "share": 0.57,
+    "low": 0.501,
+    "high": 0.637
+   },
+   "player tracked all the time": {
+    "hits": 181,
+    "of": 200,
+    "share": 0.905,
+    "low": 0.856,
+    "high": 0.938
+   },
+   "sure": {
+    "hits": 128,
+    "of": 200,
+    "share": 0.64,
+    "low": 0.571,
+    "high": 0.703
+   },
+   "sure and right": {
+    "hits": 69,
+    "of": 200,
+    "share": 0.345,
+    "low": 0.283,
+    "high": 0.413
+   }
+  },
+  "weak keys": {
+   "our keys": {
+    "hits": 81,
+    "of": 200,
+    "share": 0.405,
+    "low": 0.339,
+    "high": 0.474
+   },
+   "shuffled keys": {
+    "hits": 11,
+    "of": 200,
+    "share": 0.055,
+    "low": 0.031,
+    "high": 0.096
+   },
+   "first press only": {
+    "hits": 7,
+    "of": 200,
+    "share": 0.035,
+    "low": 0.017,
+    "high": 0.07
+   },
+   "every 4th picture": {
+    "hits": 81,
+    "of": 200,
+    "share": 0.405,
+    "low": 0.339,
+    "high": 0.474
+   },
+   "player tracked all the time": {
+    "hits": 190,
+    "of": 200,
+    "share": 0.95,
+    "low": 0.91,
+    "high": 0.973
+   },
+   "sure": {
+    "hits": 17,
+    "of": 200,
+    "share": 0.085,
+    "low": 0.054,
+    "high": 0.132
+   },
+   "sure and right": {
+    "hits": 6,
+    "of": 200,
+    "share": 0.03,
+    "low": 0.014,
+    "high": 0.064
+   }
+  },
+  "late reaction": {
+   "our keys": {
+    "hits": 7,
+    "of": 200,
+    "share": 0.035,
+    "low": 0.017,
+    "high": 0.07
+   },
+   "shuffled keys": {
+    "hits": 18,
+    "of": 200,
+    "share": 0.09,
+    "low": 0.058,
+    "high": 0.138
+   },
+   "first press only": {
+    "hits": 3,
+    "of": 200,
+    "share": 0.015,
+    "low": 0.005,
+    "high": 0.043
+   },
+   "every 4th picture": {
+    "hits": 5,
+    "of": 200,
+    "share": 0.025,
+    "low": 0.011,
+    "high": 0.057
+   },
+   "player tracked all the time": {
+    "hits": 185,
+    "of": 200,
+    "share": 0.925,
+    "low": 0.88,
+    "high": 0.954
+   },
+   "sure": {
+    "hits": 14,
+    "of": 200,
+    "share": 0.07,
+    "low": 0.042,
+    "high": 0.114
+   },
+   "sure and right": {
+    "hits": 0,
+    "of": 200,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.019
+   }
+  },
+  "no player": {
+   "our keys": {
+    "hits": 24,
+    "of": 200,
+    "share": 0.12,
+    "low": 0.082,
+    "high": 0.172
+   },
+   "shuffled keys": {
+    "hits": 14,
+    "of": 200,
+    "share": 0.07,
+    "low": 0.042,
+    "high": 0.114
+   },
+   "first press only": {
+    "hits": 21,
+    "of": 200,
+    "share": 0.105,
+    "low": 0.07,
+    "high": 0.155
+   },
+   "every 4th picture": {
+    "hits": 23,
+    "of": 200,
+    "share": 0.115,
+    "low": 0.078,
+    "high": 0.167
+   },
+   "player tracked all the time": {
+    "hits": 182,
+    "of": 200,
+    "share": 0.91,
+    "low": 0.862,
+    "high": 0.942
+   },
+   "sure": {
+    "hits": 12,
+    "of": 200,
+    "share": 0.06,
+    "low": 0.035,
+    "high": 0.102
+   },
+   "sure and right": {
+    "hits": 1,
+    "of": 200,
+    "share": 0.005,
+    "low": 0.001,
+    "high": 0.028
+   }
+  }
+ },
+ "presses": {
+  "4": {
+   "our keys": {
+    "hits": 165,
+    "of": 200,
+    "share": 0.825,
+    "low": 0.766,
+    "high": 0.871
+   },
+   "shuffled keys": {
+    "hits": 23,
+    "of": 200,
+    "share": 0.115,
+    "low": 0.078,
+    "high": 0.167
+   },
+   "first press only": {
+    "hits": 88,
+    "of": 200,
+    "share": 0.44,
+    "low": 0.373,
+    "high": 0.509
+   },
+   "every 4th picture": {
+    "hits": 108,
+    "of": 200,
+    "share": 0.54,
+    "low": 0.471,
+    "high": 0.608
+   },
+   "player tracked all the time": {
+    "hits": 188,
+    "of": 200,
+    "share": 0.94,
+    "low": 0.898,
+    "high": 0.965
+   },
+   "sure": {
+    "hits": 0,
+    "of": 200,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.019
+   },
+   "sure and right": {
+    "hits": 0,
+    "of": 200,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.019
+   }
+  },
+  "6": {
+   "our keys": {
+    "hits": 173,
+    "of": 200,
+    "share": 0.865,
+    "low": 0.811,
+    "high": 0.906
+   },
+   "shuffled keys": {
+    "hits": 19,
+    "of": 200,
+    "share": 0.095,
+    "low": 0.062,
+    "high": 0.144
+   },
+   "first press only": {
+    "hits": 93,
+    "of": 200,
+    "share": 0.465,
+    "low": 0.397,
+    "high": 0.534
+   },
+   "every 4th picture": {
+    "hits": 150,
+    "of": 200,
+    "share": 0.75,
+    "low": 0.686,
+    "high": 0.805
+   },
+   "player tracked all the time": {
+    "hits": 181,
+    "of": 200,
+    "share": 0.905,
+    "low": 0.856,
+    "high": 0.938
+   },
+   "sure": {
+    "hits": 85,
+    "of": 200,
+    "share": 0.425,
+    "low": 0.359,
+    "high": 0.494
+   },
+   "sure and right": {
+    "hits": 84,
+    "of": 200,
+    "share": 0.42,
+    "low": 0.354,
+    "high": 0.489
+   }
+  },
+  "8": {
+   "our keys": {
+    "hits": 177,
+    "of": 200,
+    "share": 0.885,
+    "low": 0.833,
+    "high": 0.922
+   },
+   "shuffled keys": {
+    "hits": 21,
+    "of": 200,
+    "share": 0.105,
+    "low": 0.07,
+    "high": 0.155
+   },
+   "first press only": {
+    "hits": 98,
+    "of": 200,
+    "share": 0.49,
+    "low": 0.422,
+    "high": 0.559
+   },
+   "every 4th picture": {
+    "hits": 171,
+    "of": 200,
+    "share": 0.855,
+    "low": 0.8,
+    "high": 0.897
+   },
+   "player tracked all the time": {
+    "hits": 180,
+    "of": 200,
+    "share": 0.9,
+    "low": 0.851,
+    "high": 0.934
+   },
+   "sure": {
+    "hits": 111,
+    "of": 200,
+    "share": 0.555,
+    "low": 0.486,
+    "high": 0.622
+   },
+   "sure and right": {
+    "hits": 108,
+    "of": 200,
+    "share": 0.54,
+    "low": 0.471,
+    "high": 0.608
+   }
+  },
+  "10": {
+   "our keys": {
+    "hits": 176,
+    "of": 200,
+    "share": 0.88,
+    "low": 0.828,
+    "high": 0.918
+   },
+   "shuffled keys": {
+    "hits": 25,
+    "of": 200,
+    "share": 0.125,
+    "low": 0.086,
+    "high": 0.178
+   },
+   "first press only": {
+    "hits": 91,
+    "of": 200,
+    "share": 0.455,
+    "low": 0.387,
+    "high": 0.524
+   },
+   "every 4th picture": {
+    "hits": 173,
+    "of": 200,
+    "share": 0.865,
+    "low": 0.811,
+    "high": 0.906
+   },
+   "player tracked all the time": {
+    "hits": 171,
+    "of": 200,
+    "share": 0.855,
+    "low": 0.8,
+    "high": 0.897
+   },
+   "sure": {
+    "hits": 143,
+    "of": 200,
+    "share": 0.715,
+    "low": 0.649,
+    "high": 0.773
+   },
+   "sure and right": {
+    "hits": 140,
+    "of": 200,
+    "share": 0.7,
+    "low": 0.633,
+    "high": 0.759
+   }
+  }
+ },
+ "stall": {
+  "0.001": {
+   "blocked steps noticed": {
+    "hits": 0,
+    "of": 1195,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.003
+   },
+   "false alarms while moving": {
+    "hits": 0,
+    "of": 1205,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.003
+   }
+  },
+  "0.003": {
+   "blocked steps noticed": {
+    "hits": 0,
+    "of": 1195,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.003
+   },
+   "false alarms while moving": {
+    "hits": 0,
+    "of": 1205,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.003
+   }
+  },
+  "0.005": {
+   "blocked steps noticed": {
+    "hits": 2,
+    "of": 1195,
+    "share": 0.002,
+    "low": 0.0,
+    "high": 0.006
+   },
+   "false alarms while moving": {
+    "hits": 0,
+    "of": 1205,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.003
+   }
+  },
+  "0.007": {
+   "blocked steps noticed": {
+    "hits": 17,
+    "of": 1195,
+    "share": 0.014,
+    "low": 0.009,
+    "high": 0.023
+   },
+   "false alarms while moving": {
+    "hits": 0,
+    "of": 1205,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.003
+   }
+  },
+  "0.009": {
+   "blocked steps noticed": {
+    "hits": 133,
+    "of": 1195,
+    "share": 0.111,
+    "low": 0.095,
+    "high": 0.13
+   },
+   "false alarms while moving": {
+    "hits": 0,
+    "of": 1205,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.003
+   }
+  },
+  "0.011": {
+   "blocked steps noticed": {
+    "hits": 349,
+    "of": 1195,
+    "share": 0.292,
+    "low": 0.267,
+    "high": 0.318
+   },
+   "false alarms while moving": {
+    "hits": 0,
+    "of": 1205,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.003
+   }
+  },
+  "0.013": {
+   "blocked steps noticed": {
+    "hits": 680,
+    "of": 1195,
+    "share": 0.569,
+    "low": 0.541,
+    "high": 0.597
+   },
+   "false alarms while moving": {
+    "hits": 0,
+    "of": 1205,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.003
+   }
+  },
+  "0.016": {
+   "blocked steps noticed": {
+    "hits": 987,
+    "of": 1195,
+    "share": 0.826,
+    "low": 0.803,
+    "high": 0.846
+   },
+   "false alarms while moving": {
+    "hits": 0,
+    "of": 1205,
+    "share": 0.0,
+    "low": 0.0,
+    "high": 0.003
+   }
+  },
+  "0.02": {
+   "blocked steps noticed": {
+    "hits": 1021,
+    "of": 1195,
+    "share": 0.854,
+    "low": 0.833,
+    "high": 0.873
+   },
+   "false alarms while moving": {
+    "hits": 6,
+    "of": 1205,
+    "share": 0.005,
+    "low": 0.002,
+    "high": 0.011
+   }
+  },
+  "0.03": {
+   "blocked steps noticed": {
+    "hits": 1002,
+    "of": 1195,
+    "share": 0.838,
+    "low": 0.817,
+    "high": 0.858
+   },
+   "false alarms while moving": {
+    "hits": 928,
+    "of": 1205,
+    "share": 0.77,
+    "low": 0.746,
+    "high": 0.793
+   }
+  },
+  "0.05": {
+   "blocked steps noticed": {
+    "hits": 1183,
+    "of": 1195,
+    "share": 0.99,
+    "low": 0.983,
+    "high": 0.994
+   },
+   "false alarms while moving": {
+    "hits": 1137,
+    "of": 1205,
+    "share": 0.944,
+    "low": 0.929,
+    "high": 0.955
+   }
+  }
+ }
+}
