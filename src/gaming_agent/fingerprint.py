@@ -44,9 +44,9 @@ def center(speed):
 
 
 @lru_cache
-def expected_for_all_patterns(presses, every):
+def expected_for_all_patterns(presses, every, delays=DELAYS):
     """Expected speeds, shape (patterns, delays x coasts, steps). `every` = frames between two pictures we use."""
-    table = np.array([[expected_speed(keys, d, c) for d in DELAYS for c in COASTS] for keys in all_patterns(presses)])
+    table = np.array([[expected_speed(keys, d, c) for d in delays for c in COASTS] for keys in all_patterns(presses)])
     table = center(table.reshape(*table.shape[:2], -1, every).mean(axis=-1))
     return table / np.linalg.norm(table, axis=-1, keepdims=True)
 
@@ -57,11 +57,11 @@ def speeds(tracks):
     return (speed - np.median(speed, axis=1, keepdims=True)).T
 
 
-def fit_all(tracks, presses, every=1):
+def fit_all(tracks, presses, every=1, delays=DELAYS):
     """Correlation of every pattern (rows) with every track (columns), at the best delay and coasting. 1 = perfect."""
     speed = center(speeds(tracks) / every)
     size = np.maximum(np.linalg.norm(speed, axis=1), MIN_MOTION * np.sqrt(speed.shape[1]))
-    return (expected_for_all_patterns(presses, every) @ (speed / size[:, None]).T).max(axis=1)
+    return (expected_for_all_patterns(presses, every, delays) @ (speed / size[:, None]).T).max(axis=1)
 
 
 @dataclass
@@ -74,11 +74,11 @@ class Answer:
         return self.track >= 0 and self.p_value <= limit
 
 
-def find_player(tracks, keys, every=1):
+def find_player(tracks, keys, every=1, delays=DELAYS):
     """Choose the track that fits our keys best, and compare with every other pattern."""
     if tracks.shape[1] == 0:
         return Answer(-1, 1.0, np.array([]))
-    fit = fit_all(tracks, len(keys), every)
+    fit = fit_all(tracks, len(keys), every, delays)
     ours = fit[(all_patterns(len(keys)) == keys).all(axis=1).argmax()]
     p_value = float(np.mean(fit.max(axis=1) >= ours.max() - 1e-9))
     return Answer(int(ours.argmax()), p_value, ours)
