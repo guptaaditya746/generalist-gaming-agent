@@ -32,6 +32,12 @@ def percent(value):
     return f"{100 * value['hits'] / value['of']:.0f}%"
 
 
+def last_loss(longest_delay):
+    """Mean of the last saved training loss over the three starts."""
+    training = json.loads((ROOT / "results/learned/learned.json").read_text())["training"]
+    return f"{np.mean([t['loss'][-1][1] for t in training if t['longest_delay'] == longest_delay]):.2f}"
+
+
 def test_every_decimal_number_is_known():
     """A new decimal number in the text must be added here together with its source."""
     known = {"3.10", "3.12",                                           # Python versions
@@ -41,7 +47,8 @@ def test_every_decimal_number_is_known():
              "0.93", "0.071", "0.78",                                  # seed 0, see test_seed_0
              "0.02", "0.5", "0.05", "0.55", "0.85",                      # stall threshold, its false alarms, p limit, time in the chart, coasting in the notebooks
              f"{sign_test(9, 0):.3f}", f"{sign_test(8, 0):.3f}",
-             str(FIRST["first_window_error_px"][3])}
+             str(FIRST["first_window_error_px"][3]),
+             last_loss(6), last_loss(14)}
     for text in (README, NOTES, RESULTS):
         found = set(re.findall(r"\d+\.\d+", re.sub(r"https?://\S+", "", text)))
         assert not found - known
@@ -180,3 +187,13 @@ def test_learned_network_claims():
     assert f"in {worlds['no player']['network']['sure']['hits']} of 500 worlds" in NOTES
     easy = percent(worlds["almost no coasting"]["network"]["found"])
     assert f"still works ({easy})" in README and f"still finds {easy}" in NOTES
+
+
+def test_dashboard_runs_match_the_saved_results():
+    import log_wandb
+
+    results = json.loads(log_wandb.RESULTS.read_text())
+    assert len(list(log_wandb.training_runs(results))) == 6
+    scores = dict(log_wandb.test_runs(results))
+    assert round(scores["test: network"]["found_main"], 2) == 0.86
+    assert round(scores["test: rule, more delays"]["found_main"], 2) == 0.67

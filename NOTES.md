@@ -201,6 +201,20 @@ The rule for success was fixed and published before the first real run: at least
 - **Outside the training range it breaks in two of three tests:** 18% with a reaction after 18 pictures, 11% with reversed keys. With almost no coasting it still finds 94%. And it can be sure and wrong there: with reversed keys it was sure in 26 worlds and right in 8.
 - **Without a player** it says "sure" in 14 of 500 worlds. The limit was set to allow 5%.
 
+**On the [W&B dashboard](https://wandb.ai/aditya_wandb/generalist-gaming-agent)** (private): 11 runs in two groups.
+
+```mermaid
+flowchart LR
+    A["GPU run"] --> B["results/learned/<br/>learned.json"]
+    B --> C["scripts/<br/>log_wandb.py"]
+    C --> D["Group 'training':<br/>6 loss curves"]
+    C --> E["Group 'test':<br/>5 methods, one score<br/>per kind of world"]
+```
+
+- **How to read it:** group the runs by "Group". For training, plot `loss` against `worlds_seen`. For the tests, sort by `found_main`, the mean of the six main kinds.
+- **What to look for:** networks trained with delays up to 14 have a *higher* loss (about 0.98 against 0.77), yet they win the test. Their training worlds are harder, so the two losses can't be compared.
+- **Limit:** the runs were sent after training, from the saved file. There are only three loss points per network, and no live view.
+
 ### Failures and mistakes
 
 | What went wrong | What I learned |

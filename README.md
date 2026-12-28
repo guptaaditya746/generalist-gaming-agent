@@ -110,6 +110,8 @@ I wrote the rule for success first, then trained a small network on a GPU for te
 
 **This is a made-up game.** It does not show that the network works in a real one.
 
+The loss curves and scores are also on a [Weights & Biases dashboard](https://wandb.ai/aditya_wandb/generalist-gaming-agent) (private, needs the owner's login). `scripts/log_wandb.py` sends them there.
+
 ## Try it in one minute
 
 No download, no GPU, no Kaggle account. About 20 seconds after the install, on 4 CPU cores.
@@ -147,7 +149,7 @@ src/gaming_agent/
   world                the made-up game with identical dots
   stall, maze          notice when a key does nothing; made-up mazes to test it
   stats                intervals and two exact tests
-scripts/               demo, charts, summary of the Kaggle outputs
+scripts/               demo, charts, summary of the Kaggle outputs, upload to W&B
 results/               saved numbers behind this page
 tests/                 also check that this page matches results/
 docs/                  experiment log, research plan, eight long shots, whose code is what
