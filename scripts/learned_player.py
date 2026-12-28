@@ -170,7 +170,7 @@ def main():
               "gain_of_network_with_delays_0_to_6_over_rule": gain("network, delays 0 to 6", "rule"),
               "worlds": table, "training": logs}
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, indent=1) + "\n")
+    args.out.write_text(json.dumps(result) + "\n")
     torch.save([net.state_dict() for net in nets[14]], args.out.with_suffix(".pt"))
     print(json.dumps({k: result[k] for k in ("main_gain", "network_is_better", "gain_of_more_delays_alone")}, indent=1))
     for kind, line in table.items():

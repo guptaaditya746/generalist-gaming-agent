@@ -10,6 +10,7 @@ Every result in `README.md` and `NOTES.md` comes from a file here. A test compar
 | `kaggle/reference_baseline.json` | Public score of **another author's** unchanged notebook | **real**, not my work | same |
 | `demo/demo.json` | 200 random worlds of each kind, and the stall detector in 20 mazes | made up | `python scripts/demo.py --out results/demo` |
 | `demo/example.png` | The example picture | made up | same |
+| `learned/learned.json` | A small network against the hand-written rule, 500 new worlds of each of ten kinds | made up | `python scripts/learned_player.py` (GPU, about 12 minutes; the numbers will differ a little) |
 
 `scripts/summarise_kaggle.py FOLDER` needs the downloaded outputs of the private notebooks. They stay private: only counts and medians are stored here, no game pictures, recordings or code.
 

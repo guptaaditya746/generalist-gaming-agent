@@ -95,6 +95,21 @@ flowchart LR
 - **It rarely invents a player.** With no player on the screen it says "sure" in 6% of the worlds. About 5% is what the rule allows.
 - **A copycat fools it.** Then it is sure in 128 worlds and right in only 69 of them. A dot that repeats our moves has the same rhythm, so this test cannot separate the two.
 
+### Can a small network do better?
+
+I wrote the rule for success first, then trained a small network on a GPU for ten minutes, on millions of random made-up worlds. It sees the speed of every dot and our keys, and points at one dot, or at "nobody".
+
+<p align="center"><img src="docs/figures/learned.png" alt="The learned network against the hand-written rule in nine kinds of made-up world" width="100%"></p>
+
+- **It passed the rule:** it finds the player in 86% of 3,000 new worlds, against 67% for the hand-written rule. That is +19 points [+18, +21]. At least +2 was needed.
+- **The rule had help.** I first let it search longer delays. That alone gave it +8 points, mostly by repairing the late reaction (4% to 81%).
+- **"Sure" got better:** the network is sure in 72% of the worlds and then right in 96%. For the rule with more delays it is 37% and 87%.
+- **It mostly uses our keys.** Told the wrong keys, it finds the player in only 17% of the worlds. With weak keys it still finds 39%, so there it also uses something else.
+- **It has a home advantage.** The test worlds follow the same kind of rules as the training worlds. In training, the copycat is always two pictures late, just as in the test.
+- **Rules it never saw:** it breaks on two of three, 18% with a very late reaction, 11% with reversed keys. The hand-written rule breaks there too. With almost no coasting it still works (94%).
+
+**This is a made-up game.** It does not show that the network works in a real one.
+
 ## Try it in one minute
 
 No download, no GPU, no Kaggle account. About 20 seconds after the install, on 4 CPU cores.
@@ -118,6 +133,7 @@ Truth:   wrong
 pip install -e ".[dev]"
 ruff check . && pytest -q            # CPU only
 python scripts/make_figures.py       # charts from the saved results
+pip install -e ".[learn]" && python scripts/learned_player.py    # train the network again: needs a GPU, about 12 minutes
 ```
 
 ## Layout
@@ -126,6 +142,7 @@ python scripts/make_figures.py       # charts from the saved results
 NOTES.md               interview notes: ideas, results, limits, questions
 src/gaming_agent/
   fingerprint          the main idea: match object speeds with the key rhythm
+  learned              the small network, and the made-up worlds on the GPU
   tracking             find dots in a picture, follow them back in time
   world                the made-up game with identical dots
   stall, maze          notice when a key does nothing; made-up mazes to test it

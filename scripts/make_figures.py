@@ -96,6 +96,40 @@ def stall():
     finish(figure, FIGURES / "stall.png", "MADE-UP mazes with flickering torches, 20 mazes with 120 key presses each. Average picture difference, log scale.")
 
 
+def learned():
+    """Left: who finds the player, per kind of world. Right: what "sure" is worth, over all six kinds with a player."""
+    saved = load("learned/learned.json")
+    kinds = [k for k in saved["worlds"] if k != "no player"]
+    figure, (left, right) = plt.subplots(1, 2, figsize=(13, 5.4), gridspec_kw={"width_ratios": [1.8, 1]})
+    place = {k: len(kinds) - i - (0 if k in saved["main_kinds"] else 0.8) for i, k in enumerate(kinds)}
+    looks = (("rule, more delays", ORANGE, "o", "hand-written rule, more delays"), ("network", BLUE, "s", "learned network"),
+             ("network, wrong keys", GREY, "D", "the network, told the wrong keys"))
+    for kind, y in place.items():
+        ends = [100 * saved["worlds"][kind][m]["found"]["share"] for m in ("rule, more delays", "network")]
+        left.plot(ends, [y, y], color="#d5d5d5", lw=4, zorder=1)
+    for name, colour, marker, label in looks:
+        left.scatter([100 * saved["worlds"][k][name]["found"]["share"] for k in kinds], place.values(), s=70, color=colour, marker=marker,
+                     label=label, zorder=3 if name == "network" else 2)
+    line = place["very late reaction"] + 0.9
+    left.axhline(line, color=GREY, lw=1, ls="--")
+    left.text(101, line - 0.12, "below: rules the network never saw in training", ha="right", va="top", fontsize=8.5, color="#666666")
+    left.set_yticks(list(place.values()), kinds)
+    left.set(xlim=(0, 102), ylim=(-0.5, len(kinds) + 1.1), xlabel="player found (% of worlds)", title="The network wins, but breaks on two of three unseen rules")
+    left.legend(frameon=False, loc="upper center", ncols=3, fontsize=9, handletextpad=0.2, columnspacing=1.2)
+    names = ("rule", "rule, more delays", "network")
+    total = saved["worlds_per_kind"] * len(saved["main_kinds"])
+    for x, name in enumerate(names):
+        rows = [saved["worlds"][k][name] for k in saved["main_kinds"]]
+        sure, good = sum(r["sure"]["hits"] for r in rows), sum(r["sure and right"] for r in rows)
+        right.bar(x, 100 * good / total, color=GREEN, width=0.6, label="sure and right" if x == 0 else None)
+        right.bar(x, 100 * (sure - good) / total, bottom=100 * good / total, color="#c0392b", width=0.6, label="sure but wrong" if x == 0 else None)
+        right.text(x, 100 * sure / total + 1.5, f"{100 * sure / total:.0f}% sure,\n{100 * good / sure:.0f}% right", ha="center", fontsize=9.5)
+    right.set_xticks(range(3), ["rule", "rule,\nmore delays", "network"])
+    right.set(ylim=(0, 100), ylabel="% of worlds", title="How often sure, and right when sure")
+    right.legend(frameon=False, loc="upper left", fontsize=9)
+    finish(figure, FIGURES / "learned.png", f"MADE-UP game, {saved['worlds_per_kind']} new worlds of each kind. Right: the six kinds above the dashed line together.")
+
+
 def failure():
     """The example with seed 0: two dots touch, the tracker mixes them up, and the answer is wrong."""
     demo.draw_example(demo.one_world(demo.WORLDS["normal"], 0)[1], "normal", 0, FIGURES / "example_failure.png")
@@ -103,5 +137,5 @@ def failure():
 
 if __name__ == "__main__":
     FIGURES.mkdir(parents=True, exist_ok=True)
-    for chart in (kaggle, worlds, presses, stall, failure):
+    for chart in (kaggle, worlds, presses, stall, learned, failure):
         chart()

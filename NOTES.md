@@ -172,6 +172,35 @@ flowchart LR
 - **Tracking is the main limit in the normal and the crowded world.** The player was tracked without a mix-up in 180 and 136 of 200 worlds, and found in 177 and 127.
 - **Does every picture help?** With 4 presses yes: 82% against 54%. With 8 presses hardly: 88% against 86%. So the demo does **not** explain the large gap in the real game.
 
+### A learned rival
+
+```mermaid
+flowchart LR
+    A["Millions of random<br/>made-up worlds<br/>(we know the answer)"] --> B["Each dot = one token:<br/>its speed + our keys"]
+    B --> C["Attention: the dots<br/>are compared"]
+    C --> D["One score per dot,<br/>and one for 'nobody'"]
+    D --> E["Highest score<br/>= the player"]
+```
+
+![The network against the rule](docs/figures/learned.png)
+
+The rule for success was fixed and published before the first real run: at least +2 points over the improved hand-written rule, with an interval above zero.
+
+| Six kinds of world, 3,000 new worlds | Found | Says "sure" | Right when sure |
+|---|--:|--:|--:|
+| Hand-written rule | 59% | 39% | 86% |
+| The same rule, delays up to 14 | 67% | 37% | 87% |
+| Network, delays up to 6 in training | 76% | 64% | 96% |
+| **Network, delays up to 14 in training** | **86%** | 72% | 96% |
+| The same network, told the wrong keys | 17% | 7% | 29% |
+
+- **Passed:** +19 points [+18, +21].
+- **More delays are not free for the rule.** Late reactions go from 4% to 81%, but weak keys fall from 36% to 23%: more delays mean more chances to fit by luck.
+- **Why can the network win?** The rule only asks which dot follows the keys best. The network also learns how other dots usually move, and it compares all dots at once.
+- **Home advantage:** I built both the training and the test worlds. The copycat is always two pictures late in both, so "take the earlier one of two similar dots" is enough. A copycat with another delay is not tested.
+- **Outside the training range it breaks in two of three tests:** 18% with a reaction after 18 pictures, 11% with reversed keys. With almost no coasting it still finds 94%. And it can be sure and wrong there: with reversed keys it was sure in 26 worlds and right in 8.
+- **Without a player** it says "sure" in 14 of 500 worlds. The limit was set to allow 5%.
+
 ### Failures and mistakes
 
 | What went wrong | What I learned |
@@ -307,21 +336,28 @@ I have no score for my own work. I submitted one public notebook by another auth
 
 </details>
 
-**15. What would you do next?**
+**15. You trained a network that beats your rule by 19 points. Why not use only that?**
+<details><summary>Model answer</summary>
+
+Because it won at home. I built the training worlds and the test worlds, and they follow the same kind of rules. I tried three rules it had never seen. With less coasting it still worked, but with a very late reaction or reversed keys it found the player in only 18% and 11% of the worlds. My rule fails there too, but I can read why. To trust the network, I would test it on real recordings with labels made by a person, and train on more varied worlds, for example with copycats of different delays. What I do take from it: the information is in the tracks, and my simple rule does not use all of it.
+
+</details>
+
+**16. What would you do next?**
 <details><summary>Model answer</summary>
 
 First, the other practice games, with labels made by a person. Second, change one thing at a time: every picture, backwards tracking, neighbour support. Third, save the match scores and check if "not sure" catches the misses. Only then would I connect it to an agent and compare scores, because pressing a rhythm costs time.
 
 </details>
 
-**16. How is the code tested?**
+**17. How is the code tested?**
 <details><summary>Model answer</summary>
 
 Small cases with known answers: a dot that obeys perfectly must get a correlation of 1, and the test must control false alarms when nobody obeys. Another test compares the numbers in the README and these notes with the saved files. CI runs lint, tests and the demo on Python 3.10 and 3.12.
 
 </details>
 
-**17. What does the test cost in a real game, and when would it not work?**
+**18. What does the test cost in a real game, and when would it not work?**
 <details><summary>Model answer</summary>
 
 It costs eight key presses, a little less than two seconds, and the game does not wait. In a dangerous moment that can lose a life. So I would do it once at the start and again only when the agent loses track of itself. It only works if left and right move something. For a mouse, a jump or a turn-based game I would need other test actions, and I have not built them.
@@ -350,6 +386,7 @@ flowchart LR
 
 - Designed a method that lets a game agent find its own character from the timing of its key presses; in one practice game it located the player in 11 of 16 windows against 2 of 16 for a shuffled-timing control, and in 10 of 16 in a repeat.
 - Built a NumPy simulation with 7 kinds of game worlds to test the method, including failure cases, with a permutation test that lets the agent say "not sure".
+- Trained a small attention network on millions of simulated game worlds (PyTorch, one GPU, ten minutes); with a success rule fixed in advance it found the player in 86% of new simulated worlds against 67% for the improved rule, and I documented where it fails outside its training range.
 - Re-checked my own experiment and showed that an apparently perfect stall detector could be explained by chance (56%).
 - Packaged the work with tests, CI on two Python versions and checks that tie every reported number to a saved file.
 
@@ -371,4 +408,6 @@ flowchart LR
 | `follow_back` | `src/gaming_agent/tracking.py` | Start now, link to the nearest dot in the picture before, drop lost dots |
 | `StallDetector.see` | `src/gaming_agent/stall.py` | Count which view followed which key; warn at the second failure |
 | `wilson`, `sign_test` | `src/gaming_agent/stats.py` | Range for a share; coin-flip test for windows where two methods disagree |
+| `Pointer` | `src/gaming_agent/learned.py` | One token per dot, attention between dots, one score per dot and one for "nobody" |
+| `random_worlds` | `src/gaming_agent/learned.py` | Draw the rules at random and simulate thousands of worlds at once; the answer is known |
 | `one_world` | `scripts/demo.py` | One random world: press, draw, track, answer, compare with the truth |

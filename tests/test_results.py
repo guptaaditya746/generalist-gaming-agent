@@ -17,9 +17,9 @@ def saved(name):
     return json.loads((ROOT / "results" / name).read_text())
 
 
-KAGGLE, AUDIT, SMOKE, REFERENCE, DEMO = (saved(n) for n in (
+KAGGLE, AUDIT, SMOKE, REFERENCE, DEMO, LEARNED = (saved(n) for n in (
     "kaggle/fingerprint.json", "kaggle/stall_audit.json", "kaggle/smoke_tests.json", "kaggle/reference_baseline.json",
-    "demo/demo.json"))
+    "demo/demo.json", "learned/learned.json"))
 FIRST, REPEAT, OLD = KAGGLE["runs"]["E08b"], KAGGLE["runs"]["repeat"], KAGGLE["runs"]["E08"]
 WORLDS = DEMO["worlds"]
 
@@ -146,3 +146,37 @@ def test_only_aggregates_are_committed():
     bad = (".ipynb", ".log", ".csv", ".parquet", ".webm", ".mp4", ".jpg", ".jpeg", ".npz", ".npy")
     assert not [f for f in files if f.endswith(bad)]
     assert all(p.stat().st_size < 20_000 for p in (ROOT / "results").rglob("*.json"))
+
+
+def test_learned_network_claims():
+    gain, worlds, kinds = LEARNED["main_gain"], LEARNED["worlds"], LEARNED["main_kinds"]
+    assert LEARNED["network_is_better"] and gain["points"] >= 2 and gain["low"] > 0
+    total = LEARNED["worlds_per_kind"] * len(kinds)
+    assert total == 3000
+
+    def shares(name):
+        found, sure = (sum(worlds[k][name][x]["hits"] for k in kinds) for x in ("found", "sure"))
+        right = sum(worlds[k][name]["sure and right"] for k in kinds)
+        return [f"{100 * x:.0f}%" for x in (found / total, sure / total, right / sure)]
+
+    for label, name in (("Hand-written rule", "rule"), ("The same rule, delays up to 14", "rule, more delays"),
+                        ("Network, delays up to 6 in training", "network, delays 0 to 6"),
+                        ("Network, delays up to 14 in training", "network"), ("The same network, told the wrong keys", "network, wrong keys")):
+        assert f"| {label} | {' | '.join(shares(name))} |" in NOTES.replace("**", "")
+    network, rule, wrong = shares("network"), shares("rule, more delays"), shares("network, wrong keys")
+    assert f"finds the player in {network[0]} of 3,000 new worlds, against {rule[0]}" in README
+    assert f"sure in {network[1]} of the worlds and then right in {network[2]}" in README and f"it is {rule[1]} and {rule[2]}" in README
+    assert f"in only {wrong[0]} of the worlds" in README
+    interval = f"+{gain['points']:.0f} points [+{gain['low']:.0f}, +{gain['high']:.0f}]"
+    assert interval in README and interval in NOTES
+    assert f"+{LEARNED['gain_of_more_delays_alone']['points']:.0f} points, mostly" in README
+    late, weak = ([percent(worlds[k][m]["found"]) for m in ("rule", "rule, more delays")] for k in ("late reaction", "weak keys"))
+    assert f"({late[0]} to {late[1]})" in README and f"from {late[0]} to {late[1]}, but weak keys fall from {weak[0]} to {weak[1]}" in NOTES
+    assert f"still finds {percent(worlds['weak keys']['network, wrong keys']['found'])}" in README
+    outside = [percent(worlds[k]["network"]["found"]) for k in ("very late reaction", "reversed keys")]
+    assert f"{outside[0]} with a very late reaction, {outside[1]} with reversed keys" in README
+    odd = worlds["reversed keys"]["network"]
+    assert f"sure in {odd['sure']['hits']} worlds and right in {odd['sure and right']}" in NOTES
+    assert f"in {worlds['no player']['network']['sure']['hits']} of 500 worlds" in NOTES
+    easy = percent(worlds["almost no coasting"]["network"]["found"])
+    assert f"still works ({easy})" in README and f"still finds {easy}" in NOTES
