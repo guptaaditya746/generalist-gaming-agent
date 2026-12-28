@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+.venv/
+.ruff_cache/
+.pytest_cache/
+# output of scripts/demo.py
+demo_output/
+# never commit competition files, notebooks, recordings or secrets
+*.ipynb
+*.log
+*.parquet
+*.csv
+*.webm
+*.mp4
+*.jpg
+*.jpeg
+*.npz
+*.npy
+.env*
+.kaggle/
+kaggle.json
+kernel-metadata.json
+experiment.json
