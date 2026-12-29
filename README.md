@@ -1,5 +1,7 @@
 <h1 align="center">Generalist Gaming Agent</h1>
 
+[Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
+
 <p align="center"><i>Dropped into an unknown game, can an agent find its own character by watching what reacts to its key presses?</i></p>
 
 <p align="center"><a href="https://www.kaggle.com/competitions/generalist-gaming-agent"><img alt="Kaggle: Generalist Gaming Agent" src="https://img.shields.io/badge/Kaggle-Generalist%20Gaming%20Agent-20beff"></a> <img alt="status: competition open until 1 March 2027" src="https://img.shields.io/badge/status-competition%20open-f2a900"> <a href="https://github.com/guptaaditya746/generalist-gaming-agent/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/guptaaditya746/generalist-gaming-agent/actions/workflows/ci.yml/badge.svg"></a> <img alt="python: 3.10+" src="https://img.shields.io/badge/python-3.10+-3776ab"></p>
